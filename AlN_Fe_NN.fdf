@@ -1,0 +1,120 @@
+# Created by GDIS version 0.90.0
+#
+SystemName        AlN_Fe_NN
+SystemLabel      AlN_Fe_NN
+
+NumberOfAtoms    32
+
+NumberOfSpecies  3
+%block ChemicalSpeciesLabel
+    1   13  Al
+    2    7  N
+    3   26  Fe
+%endblock ChemicalSpeciesLabel
+
+LatticeConstant 1.0 Ang
+%block LatticeVectors
+  12.5144000000    0.0000000000    0.0000000000
+  -6.2572000001   10.8377883131    0.0000000000
+  -0.0000000000   -0.0000000000    5.0170000000
+%endblock LatticeVectors
+
+AtomicCoordinatesFormat Fractional
+%block AtomicCoordinatesAndAtomicSpecies
+     0.166650000     0.083350000     0.499300000    1
+     0.083350000     0.166650000     0.380700000    2
+     0.416650000     0.333350000     0.499300000    1
+     0.333350000     0.416650000     0.380700000    3
+     0.166650000     0.333350000     0.499300000    1
+     0.083350000     0.416650000     0.380700000    2
+     0.416650000     0.083350000     0.499300000    1
+     0.333350000     0.166650000     0.380700000    2
+     0.666650000     0.583350000     0.499300000    1
+     0.583350000     0.666650000     0.380700000    2
+     0.916650000     0.833350000     0.499300000    1
+     0.833350000     0.916650000     0.380700000    2
+     0.666650000     0.833350000     0.499300000    1
+     0.583350000     0.916650000     0.380700000    2
+     0.916650000     0.583350000     0.499300000    1
+     0.833350000     0.666650000     0.380700000    2
+     0.166650000     0.583350000     0.499300000    1
+     0.083350000     0.666650000     0.380700000    2
+     0.416650000     0.833350000     0.499300000    1
+     0.333350000     0.916650000     0.380700000    2
+     0.166650000     0.833350000     0.499300000    1
+     0.083350000     0.916650000     0.380700000    2
+     0.416650000     0.583350000     0.499300000    1
+     0.333350000     0.666650000     0.380700000    2
+     0.666650000     0.083350000     0.499300000    1
+     0.583350000     0.166650000     0.380700000    2
+     0.916650000     0.333350000     0.499300000    1
+     0.833350000     0.416650000     0.380700000    2
+     0.666650000     0.333350000     0.499300000    1
+     0.583350000     0.416650000     0.380700000    3
+     0.916650000     0.083350000     0.499300000    1
+     0.833350000     0.166650000     0.380700000    2
+%endblock AtomicCoordinatesAndAtomicSpecies
+
+
+# K-points
+
+%block kgrid_Monkhorst_Pack
+5   0   0   0.0
+0   5   0   0.0
+0   0   1   0.0
+%endblock kgrid_Monkhorst_Pack
+
+#%block GeometryConstraints
+#position from  1 to  180
+#%endblock GeometryConstraints
+ 
+SCF.MustConverge   .false.
+PAO.BasisSize     DZP
+PAO.EnergyShift   0.03 eV
+MD.TypeOfRun      CG
+MaxSCFIterations  300
+
+MD.NumCGsteps     00
+MD.MaxForceTol    0.005  eV/Ang
+
+MeshCutoff        250 Ry
+DM.MixingWeight   0.02
+DM.NumberPulay   3
+WriteCoorXmol   .true.
+WriteMullikenPop    1
+XC.functional       GGA
+XC.authors          PBE
+SolutionMethod  diagon
+ElectronicTemperature  50 meV
+SaveRho        .true.
+WriteEigenvalues                yes
+COOP.Write     .true.
+WriteBands True
+BandLinesScale ReciprocalLatticeVectors
+
+%block BandLines
+1     0.0000000000	0.0000000000	0.0000000000   GM
+80    0.5000000000	0.0000000000	0.5000000000   U
+60    0.5000000000	0.5000000000	0.5000000000   R
+100   0.0000000000	0.0000000000	0.0000000000   GM
+%endblock BandLines
+ 
+%block ProjectedDensityOfStates
+  -20.0 10.0 0.2 2000   eV
+%endblock ProjectedDensityOfStates
+
+UseSaveData     true
+DM.UseSaveDM    true
+MD.UseSaveXV    true
+MD.UseSaveCG    true
+
+
+ 
+ 
+
+ 
+
+
+
+
+ 
